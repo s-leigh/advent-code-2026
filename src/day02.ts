@@ -1,17 +1,12 @@
 
 const PATH = ["r", "o", "y", "g", "b", "v"]
 
-const countSteps = (instructions: string[], currentPosition: string = "r", steps: number = 0): number => {
+const countSteps = (instructions: string[], currentPosition = "r", steps = 0): number => {
     if (instructions.length === 0) return steps
     const instruction = instructions[0]
     const instructionI = PATH.indexOf(instruction)
     const currentI = PATH.indexOf(currentPosition)
-
-    let stepDelta
-    if (instructionI === currentI) stepDelta = 6
-    else if (instructionI > currentI) stepDelta = instructionI - currentI
-    else stepDelta = PATH.length - currentI + instructionI
-
+    const stepDelta = (instructionI - currentI + PATH.length) % PATH.length || PATH.length
     return countSteps(instructions.slice(1), instruction, steps + stepDelta)
 }
 
