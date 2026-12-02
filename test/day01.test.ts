@@ -28,21 +28,21 @@ const SAMPLE_INPUT = `57
 const input = fs.readFileSync("./input/day01Input").toString()
 
 describe("Day 01", () => {
-  test("Part 1 example", () => {
-    assert.strictEqual(day01Part01(SAMPLE_INPUT), 186276)
-  })
+    test("Part 1 example", () => {
+        assert.strictEqual(day01Part01(SAMPLE_INPUT), 186276)
+    })
 
-  test("Part 1", () => {
-    console.log(input)
-    assert.strictEqual(day01Part01(input), 65837772)
-  })
+    test("Part 1", () => {
+        console.log(input)
+        assert.strictEqual(day01Part01(input), 65837772)
+    })
     
-  test("Part 2 example", () => {
-    assert.strictEqual(day01Part02(SAMPLE_INPUT), 193050)
-  })
+    test("Part 2 example", () => {
+        assert.strictEqual(day01Part02(SAMPLE_INPUT), 193050)
+    })
 
-  test("Part 2", () => {
-    console.log(input)
-    assert.strictEqual(day01Part02(input), 49776384)
-  })
+    test("Part 2", () => {
+        console.log(input)
+        assert.strictEqual(day01Part02(input), 49776384)
+    })
 })

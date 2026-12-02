@@ -22,9 +22,9 @@ Array.prototype.min = function () { return this.reduce((a, b) => b < a ? b : a) 
 Array.prototype.product = function () { return this.reduce((a, b) => a * b, 1) }
 Array.prototype.removeDuplicates = function () { return this.reduce((acc, curr) => !acc.includes(curr) ? acc.concat([curr]) : acc, []) }
 Array.prototype.sorted = function <T>(compareFn: (a: T, b: T) => number) {
-  const clone = [...this]
-  clone.sort(compareFn)
-  return clone
+    const clone = [...this]
+    clone.sort(compareFn)
+    return clone
 }
 Array.prototype.sum = function () { return this.reduce((a, b) => a + b) }
 
