@@ -28,4 +28,12 @@ Array.prototype.sorted = function <T>(compareFn: (a: T, b: T) => number) {
 }
 Array.prototype.sum = function () { return this.reduce((a, b) => a + b) }
 
+Map.prototype.setOrAdd = function <K, V>(k: K, v: V) {
+    this.set(k, this.get(k)?.concat(v) || [v])
+}
+
+export type CoOrds = {x: number, y: number}
+
 export const splitInputIntoLines = (input: string) => input.split("\n")
+
+export const printableMatrix = (matrix: string[][]) => matrix.map(x => x.join("")).join("\n")
