@@ -1,7 +1,7 @@
 import {describe, test} from "node:test"
 import assert from "assert"
 import {day03Part01, day03Part02} from "../src/day03"
-import fs from "fs";
+import fs from "fs"
 
 const input = fs.readFileSync("./input/day03Input").toString()
 

@@ -33,7 +33,6 @@ describe("Day 01", () => {
     })
 
     test("Part 1", () => {
-        console.log(input)
         assert.strictEqual(day01Part01(input), 65837772)
     })
     
@@ -42,7 +41,6 @@ describe("Day 01", () => {
     })
 
     test("Part 2", () => {
-        console.log(input)
         assert.strictEqual(day01Part02(input), 49776384)
     })
 })

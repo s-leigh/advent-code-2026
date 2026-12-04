@@ -12,21 +12,18 @@ const squares = (currentTree: CoOrds, trees: Map<number, number[]>): number => {
     return numSquares
 }
 
-const rotatedSquares = (currentTree: CoOrds, trees: CoOrds[], treeSet: Set<string>): number => {
-    const candidates = trees.filter(t => t.y > currentTree.y || (t.y === currentTree.y && t.x > currentTree.x))
+const rotatedSquares = (currentIndex: number, trees: CoOrds[], indexedByX: Map<number, number[]>): number => {
+    const currentTree = trees[currentIndex]
     let numSquares = 0
-    candidates.forEach(({x: candidateX, y: candidateY}) => {
+    for (let candidateIndex = currentIndex + 1; candidateIndex < trees.length; candidateIndex++) {
+        const {x: candidateX, y: candidateY} = trees[candidateIndex]
         const dx = candidateX - currentTree.x
         const dy = candidateY - currentTree.y
         const c3: CoOrds = {x: currentTree.x - dy, y: currentTree.y + dx}
         const c4: CoOrds = {x: candidateX - dy, y: candidateY + dx}
         const canonical = c3.y < currentTree.y || (c3.y === currentTree.y && c3.x < currentTree.x)
-        const indexedByX = indexTreesByX(trees)
-        if (canonical) {
-            if (indexedByX.get(c3.x)?.includes(c3.y) && indexedByX.get(c4.x)?.includes(c4.y)) numSquares++
-        }
-        // if (canonical && treeSet.has(`${c3.x},${c3.y}`) && treeSet.has(`${c4.x},${c4.y}`)) numSquares++
-    })
+        if (canonical && indexedByX.get(c3.x)?.includes(c3.y) && indexedByX.get(c4.x)?.includes(c4.y)) numSquares++
+    }
     return numSquares
 }
 
@@ -51,6 +48,6 @@ export const day03Part01 = (input: string): number => {
 
 export const day03Part02 = (input: string): number => {
     const trees = inputToCoOrds(input)
-    const treeSet = new Set(trees.map(({x, y}) => `${x},${y}`))
-    return trees.map(t => rotatedSquares(t, trees, treeSet)).sum()
+    const indexedByX = indexTreesByX(trees)
+    return trees.map((_, index) => rotatedSquares(index, trees, indexedByX)).sum()
 }
