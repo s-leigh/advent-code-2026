@@ -8,6 +8,7 @@ declare global {
     removeDuplicates(): Array<T>
     sorted(compareFn: (a: T, b: T) => number): Array<T>
     sum(): number
+    chunk(size: number): T[][]
   }
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   interface Map<K, V> {
